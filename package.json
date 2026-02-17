@@ -1,0 +1,113 @@
+{
+  "name": "shiki-notes",
+  "displayName": "shiki-notes",
+  "description": "Lecture notes helper: generate lecture folders, OUTPUT.md, and normalize images.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "publisher": "shiki-01",
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "shiki-notes.setupOnboarding",
+        "title": "shiki-notes: Setup / Initialize"
+      },
+      {
+        "command": "shiki-notes.addSubjectTemplate",
+        "title": "shiki-notes: Add Subject Template"
+      },
+      {
+        "command": "shiki-notes.createLectureFolder",
+        "title": "shiki-notes: Create Lecture Folder"
+      },
+      {
+        "command": "shiki-notes.generateOutput",
+        "title": "shiki-notes: Generate OUTPUT.md"
+      }
+    ],
+    "configuration": {
+      "title": "shiki-notes",
+      "properties": {
+        "shiki-notes.workDir": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "授業用フォルダを生成するルートディレクトリへの絶対パス。空の場合は現在の Workspace を基準にします。"
+        },
+        "shiki-notes.templateDir": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "テンプレート管理用ディレクトリ（各教科テンプレや管理ファイルを置く場所）の絶対パス。空の場合は workDir/.shiki-templates を使います。"
+        },
+        "shiki-notes.localLlmEndpoint": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "ローカルLLMの HTTP API エンドポイント（例: http://localhost:11434/api/generate）。空の場合は AI を使わずにサマリー生成を行います。"
+        },
+        "shiki-notes.timezone": {
+          "type": "string",
+          "default": "Asia/Tokyo",
+          "markdownDescription": "授業フォルダ名を生成するときに使うタイムゾーン（例: Asia/Tokyo）。"
+        },
+        "shiki-notes.lectureDirFormat": {
+          "type": "string",
+          "default": "yyyy-MM-dd_HH-mm-ss",
+          "markdownDescription": "授業フォルダ名のフォーマット（yyyy, MM, dd, HH, mm, ss を使用可）。"
+        },
+        "shiki-notes.subdir.img": {
+          "type": "string",
+          "default": "img",
+          "markdownDescription": "授業フォルダ内の画像ディレクトリ名。"
+        },
+        "shiki-notes.subdir.assets": {
+          "type": "string",
+          "default": "assets",
+          "markdownDescription": "授業フォルダ内の配布資料ディレクトリ名。"
+        },
+        "shiki-notes.file.scrawl": {
+          "type": "string",
+          "default": "SCRAWL.md",
+          "markdownDescription": "走り書き用 Markdown ファイル名。"
+        },
+        "shiki-notes.file.memo": {
+          "type": "string",
+          "default": "MEMO.md",
+          "markdownDescription": "補足メモ用 Markdown ファイル名。"
+        },
+        "shiki-notes.file.output": {
+          "type": "string",
+          "default": "OUTPUT.md",
+          "markdownDescription": "まとめ用 Markdown ファイル名。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.54.0",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "ts-loader": "^9.5.4",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^6.0.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
